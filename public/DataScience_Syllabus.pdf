@@ -1,0 +1,78 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 3 0 R ] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [ 0 0 612 792 ] /Contents 4 0 R /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> /F2 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> >> >> >>
+endobj
+4 0 obj
+<< /Length 3235 >>
+stream
+BT
+50 730 Td
+13 TL
+/F2 13 Tf
+(DS-301: Introduction to Data Science Syllabus) Tj T*
+T*
+/F1 9 Tf
+(Unit-I: INTRODUCTION TO DATA SCIENCE AND DATA ACQUISITION \(6\)) Tj T*
+(Data science: definition, scope, importance of data-driven decision making,) Tj T*
+(interdisciplinary nature of data science, stages of data science life cycle; overview of) Tj T*
+(data science tools and techniques, applications of data science; Data acquisition: Sources) Tj T*
+(of data, data collection and API, web scraping: extracting data from websites, accessing) Tj T*
+(different sources of data.) Tj T*
+T*
+(Unit-II: STATISTICAL CONCEPTS FOR DATA SCIENCE \(6\)) Tj T*
+(Role of Statistics in Data Science; Population vs. Sample; Descriptive vs. Inferential) Tj T*
+(statistics; Probability distributions: Poisson, Normal, Binomial, Uniform; Bayes' theorem) Tj T*
+(and conditional probability; Descriptive statistics: Measures of central tendency: Mean,) Tj T*
+(median, mode; Measures of dispersion: Variance, standard deviation; Inferential) Tj T*
+(statistics: Hypothesis testing: Null and alternative hypotheses, p-values; Confidence) Tj T*
+(intervals, ANOVA, Chi-square test, T-test; Correlation and Covariance.) Tj T*
+T*
+(Unit-III: DATA VISUALIZATION \(6\)) Tj T*
+(Tableau: Introduction, Overview of Tableau interface and workspace; Features and) Tj T*
+(advantages, connecting to data sources, importing data from local files and cloud storage) Tj T*
+(services, creating basic visualizations in Tableau: Bar charts, line charts, scatter) Tj T*
+(plots, pie charts, histograms, heatmaps, advanced visualization techniques in) Tj T*
+(Tableau:Treemaps, bubble charts, box plots, dual-axis charts, combination charts, adding) Tj T*
+(filters and parameters, building interactive dashboards in Tableau.) Tj T*
+(Power BI: Overview, connecting to data Sources in Power BI, Importing data from local) Tj T*
+(files, databases, and web sources; creating basic visualizations in Power BI: Bar charts,) Tj T*
+(line charts, scatter plots, pie charts, histograms, heatmaps; advanced visualization) Tj T*
+(techniques in Power BI: Treemaps, bubble charts, box plots, dual-axis charts, combination) Tj T*
+(charts, building interactive dashboards in Power BI.) Tj T*
+T*
+(Unit-IV: DATA EXPLORATION AND FEATURE ENGINEERING \(6\)) Tj T*
+(Data analytics: descriptive analysis, diagnostic analytics, predictive analytics,) Tj T*
+(predictive analytics; Data pre-processing: handling missing values - imputation) Tj T*
+(techniques, dealing with outliers; Exploratory Data Analysis \(EDA\); Feature Engineering:) Tj T*
+(One-hot encoding, label encoding, creating new features, dimensionality reduction) Tj T*
+(techniques.) Tj T*
+T*
+(Unit-V: TOOLS FOR DATA SCIENCE \(6\)) Tj T*
+(Microsoft Excel for data analysis: Introduction to Excel for basic data manipulation and) Tj T*
+(analysis, data cleaning and formatting techniques in Excel, creating charts and graphs,) Tj T*
+(pivot tables and pivot charts for summarizing and analysing data, advanced Excel features) Tj T*
+(for statistical analysis; Python packages for data science: NumPy for statistical) Tj T*
+(analysis, data manipulation with Pandas data frames, data visualization using Matplotlib) Tj T*
+(and Seaborn library.) Tj T*
+ET
+
+endstream
+endobj
+xref
+0 5
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000117 00000 n 
+0000000358 00000 n 
+trailer
+<< /Size 5 /Root 1 0 R >>
+startxref
+3645
+%%EOF

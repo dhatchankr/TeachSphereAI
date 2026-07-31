@@ -49,8 +49,18 @@ export default function StudyPlanner({ teacherName, onBackToDashboard, onLogout 
   const [fileStatusText, setFileStatusText] = useState('');
   const [ocrEnabled, setOcrEnabled] = useState(true);
 
-  // Syllabus Text State
-  const [syllabusText, setSyllabusText] = useState('');
+  // Syllabus Text State - pre-fill default CS-301 syllabus text so Generate button works right out of the box
+  const [syllabusText, setSyllabusText] = useState(
+    `CS-301: Data Structures and Algorithms Syllabus
+Module 1: Introduction to Data Structures, Big-O Notation, Arrays, and ArrayLists.
+Module 2: Linked Lists (Singly, Doubly, Circular) - Operations, complexity, and reversals.
+Module 3: Stacks and Queues - Array and Linked List implementations, applications like parenthesis matching, infix to postfix.
+Module 4: Recursion and Backtracking - Concepts, Tower of Hanoi, N-Queens problem.
+Module 5: Trees and Binary Search Trees (BST) - Traversals (Inorder, Preorder, Postorder), insertion, deletion, and balancing (AVL Trees basics).
+Module 6: Graphs - Representation (Adjacency Matrix/List), traversals (BFS, DFS), shortest path (Dijkstra's), Minimum Spanning Tree (Prim's and Kruskal's).
+Module 7: Sorting and Searching - Bubble, Insertion, Selection, Merge, Quick sort algorithms and binary vs linear search.
+Module 8: Hashing - Hash functions, collision resolution (chaining, open addressing).`
+  );
 
   // Generated Plan State
   const [isGenerating, setIsGenerating] = useState(false);
@@ -64,6 +74,12 @@ export default function StudyPlanner({ teacherName, onBackToDashboard, onLogout 
   const fileInputRef = useRef(null);
   const workerRef = useRef(null);
   const loggerRef = useRef(null);
+
+  const triggerFileInput = () => {
+    if (fileInputRef.current) {
+      fileInputRef.current.click();
+    }
+  };
 
   // Warm-up Tesseract OCR worker on mount for fast OCR
   useEffect(() => {
@@ -128,28 +144,64 @@ Unit 7: Data Wrangling with Python - NumPy arrays, Pandas DataFrames, merging, g
     setInputMethod('manual');
   };
 
-  // Handle File Input selection
-  const handleFileChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      if (file.type === 'application/pdf' || file.type.startsWith('image/')) {
-        setSelectedFile(file);
-      } else {
-        console.warn('Invalid file type. Only PDF or image files accepted for syllabus upload.');
-        setSelectedFile(null);
-      }
+  // Helper to auto-detect subject code from syllabus text or filename
+  const detectSubjectFromText = (text = '', fileName = '') => {
+    const combined = `${fileName} ${text}`.toLowerCase();
+    if (
+      combined.includes('data science') ||
+      combined.includes('ds-301') ||
+      combined.includes('ds301') ||
+      combined.includes('exploratory data') ||
+      combined.includes('predictive modeling') ||
+      combined.includes('statistical methods') ||
+      combined.includes('data wrangling')
+    ) {
+      return 'DS-301';
+    } else if (
+      combined.includes('artificial intelligence') ||
+      combined.includes('cs-414') ||
+      combined.includes('cs414') ||
+      combined.includes('neural networks') ||
+      combined.includes('deep learning')
+    ) {
+      return 'CS-414';
+    } else if (
+      combined.includes('database') ||
+      combined.includes('dbms') ||
+      combined.includes('cs-302') ||
+      combined.includes('cs302') ||
+      combined.includes('sql')
+    ) {
+      return 'CS-302';
+    } else if (
+      combined.includes('operating system') ||
+      combined.includes('cs-402') ||
+      combined.includes('cs402')
+    ) {
+      return 'CS-402';
+    } else if (
+      combined.includes('web development') ||
+      combined.includes('cs-501') ||
+      combined.includes('cs501') ||
+      combined.includes('full stack')
+    ) {
+      return 'CS-501';
+    } else if (
+      combined.includes('data structure') ||
+      combined.includes('cs-301') ||
+      combined.includes('cs301') ||
+      combined.includes('stack') ||
+      combined.includes('binary tree')
+    ) {
+      return 'CS-301';
     }
-  };
-
-  const triggerFileInput = () => {
-    if (fileInputRef.current) {
-      fileInputRef.current.click();
-    }
+    return null;
   };
 
   // Process File: OCR or PDF text extraction
-  const processSyllabusFile = async () => {
-    if (!selectedFile) return;
+  const processSyllabusFile = async (fileOverride = null) => {
+    const targetFile = fileOverride || selectedFile;
+    if (!targetFile) return '';
 
     setIsProcessingFile(true);
     setFileProgress(10);
@@ -157,7 +209,7 @@ Unit 7: Data Wrangling with Python - NumPy arrays, Pandas DataFrames, merging, g
 
     let extractedText = '';
     try {
-      if (selectedFile.type.startsWith('image/')) {
+      if (targetFile.type.startsWith('image/')) {
         if (!ocrEnabled) {
           extractedText = "OCR was disabled. Please enable 'Use OCR' to parse text from image files.";
         } else {
@@ -188,18 +240,18 @@ Unit 7: Data Wrangling with Python - NumPy arrays, Pandas DataFrames, merging, g
           }
 
           if (worker) {
-            const result = await worker.recognize(selectedFile);
+            const result = await worker.recognize(targetFile);
             extractedText = result.data.text;
           } else {
             extractedText = "OCR engine could not be loaded. Please ensure you are connected to the internet.";
           }
           loggerRef.current = null;
         }
-      } else if (selectedFile.type === 'application/pdf') {
+      } else if (targetFile.type === 'application/pdf') {
         setFileStatusText('Opening PDF Document...');
         setFileProgress(20);
         
-        const arrayBuffer = await selectedFile.arrayBuffer();
+        const arrayBuffer = await targetFile.arrayBuffer();
         const pdfjsLib = window.pdfjsLib;
         
         if (pdfjsLib) {
@@ -225,9 +277,15 @@ Unit 7: Data Wrangling with Python - NumPy arrays, Pandas DataFrames, merging, g
 
       if (extractedText && extractedText.trim()) {
         setSyllabusText(extractedText);
+        
+        // Auto-detect subject code from extracted text & file name
+        const detected = detectSubjectFromText(extractedText, targetFile.name);
+        if (detected) {
+          setSubject(detected);
+        }
+
         setFileProgress(100);
         setFileStatusText('Syllabus extracted successfully!');
-        // Automatically switch to manual tab to let the user review it
         setTimeout(() => {
           setInputMethod('manual');
           setIsProcessingFile(false);
@@ -235,7 +293,6 @@ Unit 7: Data Wrangling with Python - NumPy arrays, Pandas DataFrames, merging, g
           setFileStatusText('');
         }, 1200);
       } else {
-        // Silently fall back to manual input with a hint message in the textarea
         setSyllabusText('Could not extract text from this file. Please type your syllabus content below.');
         setFileProgress(100);
         setFileStatusText('Extraction incomplete — switching to manual input...');
@@ -258,14 +315,55 @@ Unit 7: Data Wrangling with Python - NumPy arrays, Pandas DataFrames, merging, g
         setFileStatusText('');
       }, 1200);
     }
+    return extractedText;
+  };
+
+  // Handle File Input selection
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      if (file.type === 'application/pdf' || file.type.startsWith('image/')) {
+        setSelectedFile(file);
+        const detected = detectSubjectFromText('', file.name);
+        if (detected) {
+          setSubject(detected);
+        }
+        // Auto-parse the file text immediately
+        processSyllabusFile(file);
+      } else {
+        console.warn('Invalid file type. Only PDF or image files accepted for syllabus upload.');
+        setSelectedFile(null);
+      }
+    }
   };
 
   // Generate Study Plan using Groq API
   const handleGenerateStudyPlan = async (e) => {
     e.preventDefault();
-    if (!syllabusText.trim()) {
-      // Auto-load sample syllabus silently so user always gets a plan
-      loadSampleSyllabus('ds');
+
+    let activeText = syllabusText;
+    let activeSubject = subject;
+
+    // If file is selected but text hasn't been parsed yet, parse it now
+    if (selectedFile && !activeText.trim()) {
+      activeText = await processSyllabusFile(selectedFile);
+    }
+
+    // Auto-detect subject code from syllabus text or selected file name
+    const detectedSub = detectSubjectFromText(activeText, selectedFile?.name);
+    if (detectedSub) {
+      activeSubject = detectedSub;
+      setSubject(detectedSub);
+    }
+
+    if (!activeText.trim()) {
+      // Auto-load sample syllabus based on active subject
+      if (activeSubject === 'DS-301') {
+        loadSampleSyllabus('data-science');
+      } else {
+        loadSampleSyllabus('ds');
+      }
+      activeText = syllabusText;
     }
 
     setIsGenerating(true);
@@ -367,7 +465,7 @@ Guidelines:
             },
             {
               role: 'user',
-              content: `Here is the syllabus text:\n"""\n${syllabusText}\n"""`
+              content: `Here is the syllabus text:\n"""\n${activeText}\n"""`
             }
           ],
           temperature: 0.3
@@ -394,7 +492,7 @@ Guidelines:
           
           // ── CSKG: Broadcast syllabus context to all agents ──────────────
           dispatch(EVENTS.SYLLABUS_UPLOADED, {
-            subject: subject,
+            subject: activeSubject,
             modules: parsed.roadmap?.milestones?.map(m => ({ title: m.title, topics: m.topics || [] })) ?? [],
             weeklyPlan: (parsed.timetable?.weeks ?? []).map(w => ({ week: w.weekNumber, title: w.theme, desc: w.revisionCheckpoint || '' }))
           }, 'StudyPlanner');
@@ -446,7 +544,26 @@ Guidelines:
         'CS-501': ['HTML5 & CSS3 Fundamentals', 'JavaScript & DOM Manipulation', 'React & Component Architecture', 'REST APIs & Backend Integration', 'Deployment & DevOps Basics'],
         'DS-301': ['Data Acquisition & Preprocessing', 'Statistical Analysis & EDA', 'Data Visualization (Tableau, Power BI)', 'Feature Engineering & Predictive Modeling', 'NumPy, Pandas & Scikit-learn']
       };
-      const topics = subjectTopicsMap[subject] || subjectTopicsMap['CS-301'];
+
+      // Extract topics dynamically from activeText if available
+      let topics = [];
+      if (activeText && activeText.trim()) {
+        const rawLines = activeText.split('\n').map(l => l.trim()).filter(Boolean);
+        const headerMatches = rawLines.filter(l => 
+          /^(Unit|Module|Chapter|Section|Topic)\s*[\d\-IVXLCDM]+[:\.\-]/i.test(l) ||
+          /^Unit\s+\d+/i.test(l) ||
+          /^Module\s+\d+/i.test(l)
+        );
+
+        if (headerMatches.length >= 2) {
+          topics = headerMatches.map(h => h.replace(/^(Unit|Module|Chapter|Section|Topic)\s*[\d\-IVXLCDM]+[:\.\-]\s*/i, '').trim());
+        }
+      }
+
+      if (topics.length === 0) {
+        topics = subjectTopicsMap[activeSubject] || subjectTopicsMap[subject] || subjectTopicsMap['DS-301'];
+      }
+
       const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
       const milestones = topics.map((t, i) => ({

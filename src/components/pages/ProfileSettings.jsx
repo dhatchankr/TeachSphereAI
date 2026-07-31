@@ -131,7 +131,7 @@ export default function ProfileSettings({ user, onUpdateUser }) {
       <div style={{ display: 'grid', gridTemplateColumns: '220px 1fr', gap: 24 }}>
         {/* Sidebar tabs */}
         <div>
-          <div className="card" style={{ overflow: 'hidden' }}>
+          <div className="card profile-sidebar-card" style={{ overflow: 'hidden' }}>
             {/* Avatar section */}
             <div className="profile-avatar-box" style={{ padding: '20px', background: 'var(--brand-gradient-soft)', borderBottom: '1px solid var(--border-default)', textAlign: 'center', transition: 'all 0.3s' }}>
               <div style={{ position: 'relative', display: 'inline-block', marginBottom: 12 }}>

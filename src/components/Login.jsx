@@ -5,9 +5,9 @@ import { doc, getDoc, setDoc } from 'firebase/firestore';
 
 export default function Login({ onLogin }) {
   const [isSignUp, setIsSignUp] = useState(false);
-  const [name, setName] = useState('Professor Kabil');
-  const [email, setEmail] = useState('kabilmunishwar160607@gmail.com');
-  const [password, setPassword] = useState('kabil');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e) => {
@@ -27,7 +27,7 @@ export default function Login({ onLogin }) {
           setIsSignUp(false);
         } else {
           const newUser = {
-            name: name || 'Staff Member',
+            name: name.trim() || 'Staff Member',
             email: cleanEmail,
             password: password.trim(),
             role: 'teacher',
@@ -45,24 +45,18 @@ export default function Login({ onLogin }) {
             setIsLoading(false);
             return;
           }
-          onLogin({ role: 'teacher', name: userData.name || name || 'Staff Member', email: cleanEmail, password: password.trim() });
+          onLogin({ role: 'teacher', name: userData.name || 'Staff Member', email: cleanEmail, password: password.trim() });
         } else {
-          // If first time logging in without previous signup, create account record
-          const newUser = {
-            name: name || 'Staff Member',
-            email: cleanEmail,
-            password: password.trim(),
-            role: 'teacher',
-            createdAt: new Date().toISOString()
-          };
-          await setDoc(userRef, newUser);
-          onLogin(newUser);
+          // Strict check: Block login if account does not exist
+          alert('❌ Account not found. Please click "Create Staff Account" to register first.');
+          setIsSignUp(true);
+          setIsLoading(false);
+          return;
         }
       }
     } catch (err) {
-      console.warn('Authentication sync warning:', err);
-      // Fallback local sign in if offline
-      onLogin({ role: 'teacher', name: name || 'Staff Member', email: cleanEmail, password: password.trim() });
+      console.warn('Authentication sync error:', err);
+      alert('❌ Authentication failed or network issue. Please create an account or verify credentials.');
     }
     setIsLoading(false);
   };

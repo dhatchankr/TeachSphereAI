@@ -2830,8 +2830,8 @@ select.form-control {
 [data-density="compact"] .page-container {
   padding: 16px 20px !important;
 }
-[data-density="compact"] .card {
-  padding: 16px !important;
+[data-density="compact"] .card:not(.profile-sidebar-card) {
+  padding: 16px;
 }
 [data-density="compact"] .data-table th, 
 [data-density="compact"] .data-table td {
@@ -2841,8 +2841,8 @@ select.form-control {
 [data-density="spacious"] .page-container {
   padding: 32px 40px !important;
 }
-[data-density="spacious"] .card {
-  padding: 28px !important;
+[data-density="spacious"] .card:not(.profile-sidebar-card) {
+  padding: 28px;
 }
 /* Theme Adjustments for Profile Card Avatar Section */
 [data-theme="dark"] .profile-avatar-box {

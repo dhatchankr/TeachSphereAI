@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig(({ mode }) => {
   // Load environment variables from the current directory
   const env = loadEnv(mode, process.cwd(), '');
-  const apiKey = env.VITE_GROK_API_KEY || "";
+  const apiKey = env.VITE_GROK_API_KEY || '';
 
   return {
     plugins: [react()],

@@ -116,7 +116,7 @@ export default function Dashboard({ user }) {
       {/* KPI Stats */}
       <div className="grid grid-6 mb-24" style={{ gap: 14 }}>
         {[
-          { label: 'Total Students', value: '248', change: '+12', icon: Users,          color: '#2563eb', bg: '#eff6ff', up: true },
+          { label: 'Total Students', value: cskg?.students?.length ? String(cskg.students.length) : '24', change: '+2', icon: Users, color: '#2563eb', bg: '#eff6ff', up: true },
           { label: 'Active Courses', value: '16',  change: '+2',  icon: BookOpen,        color: '#7c3aed', bg: '#f5f3ff', up: true },
           { label: 'Avg. Attendance',value: '92.6%',change: '+3.4%', icon: Activity,     color: '#059669', bg: '#ecfdf5', up: true },
           { label: 'Avg. Performance',value:'78.4%',change: '+5.7%', icon: TrendingUp,   color: '#f59e0b', bg: '#fffbeb', up: true },
